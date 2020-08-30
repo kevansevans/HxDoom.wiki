@@ -1,3 +1,3 @@
 # Table of contents
 
-* Wad format crash course
+* [Wad Basics Overview](https://github.com/kevansevans/HxDoom/wiki/Wad-Crash-Course)
