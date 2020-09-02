@@ -44,7 +44,7 @@ As an example, the directory for the shotgun pickup sprite in DOOM1.WAD will rep
 
 ***
 
-**HxDoom Tip!** All lumps have a toString() function. You can perform ``trace(lump)`` to double check you're reading the correct data!
+**HxDoom Tip!** All lump classes found in ``hxdoom.lumps`` have a toString() function. You can perform ``trace(lump);`` to double check you're reading the correct data!
 
 ***
 
