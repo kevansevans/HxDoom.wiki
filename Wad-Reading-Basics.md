@@ -69,7 +69,7 @@ The optional integer is to be used when more than one wad is loaded and name spa
 
 Typically, source ports do not allow for multiple IWADS to be loaded into the engine. IWADS serve as the base for an engine to run a game in it, and loading in a second or more will typically cause severe naming conflicts and unwanted behaviors. Special behaviors need to be built to handle these cases.
 
-One you have your desired directory, you can then tell Reader.hx to grab the specific data needed and return it as a class (assumed if lump type is supported). First, the corresponding wad data needs to be located.
+One you have your desired directory, the corresponding wad data then needs to be retrieved.
 
 ```
 var wad_data = Engine.WADDATA.getWadByteArray(directory.wad);
