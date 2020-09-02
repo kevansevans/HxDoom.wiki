@@ -42,7 +42,12 @@ As an example, the directory for the shotgun pickup sprite in DOOM1.WAD will rep
 
 ![Viewed using a hex editor](https://i.imgur.com/j4OpTvt.png)
 
+***
+
 **HxDoom Tip!** All lumps have a toString() function. You can perform ``trace(lump)`` to double check you're reading the correct data!
+
+***
+
 
 # HxDoom Implementation
 
