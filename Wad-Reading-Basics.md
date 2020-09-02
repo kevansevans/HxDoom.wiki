@@ -68,3 +68,20 @@ Engine.WADDATA.getGeneralDir("LumpName", [optional Int] index);
 The optional integer is to be used when more than one wad is loaded and name spaces are occupied more than once. Doom indexes it's assets by their lump name, and the latest lump to be added to in memory is the one to be read. To mimic this behavior, HxDoom will index new lumps with overlapping namespaces at 0.
 
 Typically, source ports do not allow for multiple IWADS to be loaded into the engine. IWADS serve as the base for an engine to run a game in it, and loading in a second or more will typically cause severe naming conflicts and unwanted behaviors. Special behaviors need to be built to handle these cases.
+
+One you have your desired directory, you can then tell Reader.hx to grab the specific data needed and return it as a class (assumed if lump type is supported). First, the corresponding wad data needs to be located.
+
+```
+var wad_data = Engine.WADDATA.getWadByteArray(directory.wad);
+```
+
+``Engine.WADDATA.getWadByteArray`` returns the respective integer array corresponding to the .wad that was loaded. The wad the directory was found in is under the .wad property found in the Directory.hx class as a string.
+
+Once the directory and corresponding data has been retrieved, Reader.hx can be used to retrieve the specified lump type. The reader functions are static inlines and are recommended not to be changed.
+
+```
+Reader.readPatch(wad_data, directory.dataOffset);
+Reader.readLinedef(wad_data, directory.dataOffset);
+Reader.readTextureInfo(wad_data, directory.dataOffset);
+//etc etc
+```
