@@ -3,6 +3,7 @@ Wads are the external data format that id Tech 1 uses. Anything that isn't relat
 # Code Reference
 
 * [WadCore.hx](https://github.com/kevansevans/HxDoom/blob/master/library/src/hxdoom/core/WadCore.hx)
+* [Reader.hx](https://github.com/kevansevans/HxDoom/blob/master/library/src/hxdoom/core/Reader.hx)
 
 # Vanilla .WAD
 
