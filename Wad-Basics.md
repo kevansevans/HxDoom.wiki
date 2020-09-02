@@ -1,5 +1,7 @@
 Wads are the external data format that id Tech 1 uses. Anything that isn't related to how the engine functions is stored here, graphics, audio, and map data primarily. Modern wad formats can hold other assets inside of them, and are typically a .zip file.
 
+Hexen, Quake, and modern Doom source ports (Like GZDoom) offload their scripting into their external wad files (.pak in Quake's case). The ability of this allows for the engine to have practically infinite extensibility that doesn't entirely limit the scope of what the engine can do for the creators.
+
 # Code Reference
 
 * [hxdoom.core.WadCore.hx](https://github.com/kevansevans/HxDoom/blob/master/library/src/hxdoom/core/WadCore.hx)
