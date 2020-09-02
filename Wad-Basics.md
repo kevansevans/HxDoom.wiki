@@ -2,8 +2,9 @@ Wads are the external data format that id Tech 1 uses. Anything that isn't relat
 
 # Code Reference
 
-* [WadCore.hx](https://github.com/kevansevans/HxDoom/blob/master/library/src/hxdoom/core/WadCore.hx)
-* [Reader.hx](https://github.com/kevansevans/HxDoom/blob/master/library/src/hxdoom/core/Reader.hx)
+* [hxdoom.core.WadCore.hx](https://github.com/kevansevans/HxDoom/blob/master/library/src/hxdoom/core/WadCore.hx)
+* [hxdoom.core.Reader.hx](https://github.com/kevansevans/HxDoom/blob/master/library/src/hxdoom/core/Reader.hx)
+* [hxdoom.lumps.Directory.hx](https://github.com/kevansevans/HxDoom/blob/master/library/src/hxdoom/lumps/Directory.hx)
 
 # Vanilla .WAD
 
@@ -34,3 +35,21 @@ As an example, the directory for the shotgun pickup sprite in DOOM1.WAD will rep
 Offset: 0x4CABC
 Size: 904 Bytes
 Name: "SHOTA0"
+
+# HxDoom Implementation
+
+Load in a wad and automatically read the directory data:
+
+```
+var hxdoom = new Engine();
+hxdoom.addWadBytes(_wadbytes, "WadName.WAD");
+```
+
+Get a specific Lump directory:
+
+```
+//Returns a Directory.hx
+Engine.WADDATA.getGeneralDir("LumpName", [optional Int] index);
+```
+
+The optional integer is to be used when more than 1 wad is loaded and name spaces are occupied more than once. Doom indexes it's assets by their lump name, and the latest lump to be added to in memory is the one to be read. HxDoom will always index this at 0, so for a traditional engine that loads it's assets this way, the index argument is not needed.
