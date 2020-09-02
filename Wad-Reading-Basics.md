@@ -72,7 +72,7 @@ Typically, source ports do not allow for multiple IWADS to be loaded into the en
 One you have your desired directory, the corresponding wad data then needs to be retrieved.
 
 ```
-//returns an Array<Int> from Map<String, Array>
+//returns an Array<Int> from Map<String, Array<Int>>
 var wad_data = Engine.WADDATA.getWadByteArray(directory.wad);
 ```
 
