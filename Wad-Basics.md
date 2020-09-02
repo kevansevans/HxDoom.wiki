@@ -18,11 +18,11 @@ At the start of the file:
 
 ***
 
-Starting at 0x0C and up to the address read at 0x08 - 0x0B is the data used in the game. Map data, sprite data, music, sound effects, etcetera. it is common to assume that these lumps follow a logical order, however their sizes and order are unpredictable.
+Starting at **0x0C** and up to the address read at **0x08 - 0x0B** is the data used in the game. Map data, sprite data, music, sound effects, etcetera. It is common to assume that these lumps follow a logical order, however their sizes and order are unpredictable, it is not recommended looking for assets directly from this section.
  
 ***
 
-Starting at the address read at 0x08 - 0x0B is the "Directory" listing for lump pointers. A directory is 16 bytes and contains the following:
+Starting at the address read at **0x08 - 0x0B** is the "Directory" listing for lump pointers. A directory is 16 bytes and contains the following:
 
 **0x00 - 0x03** -> Offset of lump data in question, unsigned integer
 
@@ -32,9 +32,13 @@ Starting at the address read at 0x08 - 0x0B is the "Directory" listing for lump 
 
 As an example, the directory for the shotgun pickup sprite in DOOM1.WAD will report the following:
 
-Offset: 0x4CABC
-Size: 904 Bytes
-Name: "SHOTA0"
+**Offset: 3140444**
+
+**Size: 904 Bytes**
+
+**Name: "SHOTA0"**
+
+![Viewed using a hex editor](https://i.imgur.com/j4OpTvt.png)
 
 # HxDoom Implementation
 
