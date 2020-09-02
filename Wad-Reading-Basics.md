@@ -75,7 +75,7 @@ One you have your desired directory, the corresponding wad data then needs to be
 var wad_data = Engine.WADDATA.getWadByteArray(directory.wad);
 ```
 
-``Engine.WADDATA.getWadByteArray`` returns the respective integer array corresponding to the .wad that was loaded. The wad the directory was found in is under the .wad property found in the Directory.hx class as a string.
+``Engine.WADDATA.getWadByteArray`` returns the respective integer array respective to the .wad the directory was contained in. The .wad property found in Directory.hx will be a string corresponding to which wad the data needs to be retrieved from.
 
 Once the directory and corresponding data has been retrieved, Reader.hx can be used to retrieve the specified lump type. The reader functions are static inlines and are recommended not to be changed.
 
