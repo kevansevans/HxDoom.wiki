@@ -81,8 +81,8 @@ var wad_data = Engine.WADDATA.getWadByteArray(directory.wad);
 Once the directory and corresponding data has been retrieved, Reader.hx can be used to retrieve the specified lump type. The reader functions are static inlines and are recommended not to be changed.
 
 ```
-Reader.readPatch(wad_data, directory.dataOffset);
-Reader.readLinedef(wad_data, directory.dataOffset);
-Reader.readTextureInfo(wad_data, directory.dataOffset);
+var lump = Reader.readPatch(wad_data, directory.dataOffset);
+var lump = Reader.readLinedef(wad_data, directory.dataOffset);
+var lump = Reader.readTextureInfo(wad_data, directory.dataOffset);
 //etc etc
 ```
