@@ -8,11 +8,11 @@ Wads are the external data format that id Tech 1 uses. Anything that isn't relat
 
 At the start of the file:
 
-**0x00 - 0x03** - 4 Bytes read as string, denoting if the wad is an "IWAD" or "PWAD".
+**0x00 - 0x03** -> 4 Bytes read as string, denoting if the wad is an "IWAD" or "PWAD".
 
-**0x04 - 0x07** - 4 Bytes read as unsigned integer, denoting the number of lumps contained in the wad.
+**0x04 - 0x07** -> 4 Bytes read as unsigned integer, denoting the number of lumps contained in the wad.
 
-**0x08 - 0x0B** - 4 bytes read as unsigned integer, denoting offset of directory list.
+**0x08 - 0x0B** -> 4 bytes read as unsigned integer, denoting offset of directory list.
 
 ***
 
@@ -22,11 +22,11 @@ Starting at 0x0C and up to the address read at 0x08 - 0x0B is the data used in t
 
 Starting at the address read at 0x08 - 0x0B is the "Directory" listing for lump pointers. A directory is 16 bytes and contains the following:
 
-**0x00 - 0x03** Offset of lump data in question, unsigned integer
+**0x00 - 0x03** -> Offset of lump data in question, unsigned integer
 
-**0x04 - 0x07** Size of lump in bytes as an unsigned integer
+**0x04 - 0x07** -> Size of lump in bytes as an unsigned integer
 
-**0x08 - 0x0F** Name of lump as string
+**0x08 - 0x0F** -> Name of lump as string
 
 As an example, the directory for the shotgun pickup sprite in DOOM1.WAD will report the following:
 
