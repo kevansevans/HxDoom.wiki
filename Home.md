@@ -1,3 +1,3 @@
 # Table of contents
 
-* [Wad Basics](https://github.com/kevansevans/HxDoom/wiki/Wad-Basics)
+* [Wad Reading Basics](https://github.com/kevansevans/HxDoom/wiki/Wad-Reading-Basics)
