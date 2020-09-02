@@ -51,7 +51,7 @@ As an example, the directory for the shotgun pickup sprite in DOOM1.WAD will rep
 
 # HxDoom Implementation
 
-Load in a wad and automatically read the directory data:
+Load in a wad and HxDoom will automatically parse the directory data:
 
 ```
 var hxdoom = new Engine();
@@ -61,7 +61,7 @@ hxdoom.addWadBytes(_wadbytes, "WadName.WAD");
 Get a specific Lump directory:
 
 ```
-//Returns a Directory.hx
+//Returns a Directory.hx from a Map<String, Array<Directory>>
 var directory = Engine.WADDATA.getGeneralDir("LumpName", [optional Int] index);
 ```
 
@@ -72,7 +72,7 @@ Typically, source ports do not allow for multiple IWADS to be loaded into the en
 One you have your desired directory, the corresponding wad data then needs to be retrieved.
 
 ```
-//returns an Array<Int>
+//returns an Array<Int> from Map<String, Array>
 var wad_data = Engine.WADDATA.getWadByteArray(directory.wad);
 ```
 
