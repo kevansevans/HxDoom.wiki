@@ -62,7 +62,7 @@ Get a specific Lump directory:
 
 ```
 //Returns a Directory.hx
-Engine.WADDATA.getGeneralDir("LumpName", [optional Int] index);
+var directory = Engine.WADDATA.getGeneralDir("LumpName", [optional Int] index);
 ```
 
 The optional integer is to be used when more than one wad is loaded and name spaces are occupied more than once. Doom indexes it's assets by their lump name, and the latest lump to be added to in memory is the one to be read. To mimic this behavior, HxDoom will index new lumps with overlapping namespaces at 0.
