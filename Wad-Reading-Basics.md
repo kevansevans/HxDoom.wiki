@@ -65,6 +65,6 @@ Get a specific Lump directory:
 Engine.WADDATA.getGeneralDir("LumpName", [optional Int] index);
 ```
 
-The optional integer is to be used when more than one wad is loaded and name spaces are occupied more than once. Doom indexes it's assets by their lump name, and the latest lump to be added to in memory is the one to be read. HxDoom will always index this at 0, so for a traditional engine that loads it's assets this way, the index argument is not needed.
+The optional integer is to be used when more than one wad is loaded and name spaces are occupied more than once. Doom indexes it's assets by their lump name, and the latest lump to be added to in memory is the one to be read. To mimic this behavior, HxDoom will index new lumps with overlapping namespaces at 0.
 
 Typically, source ports do not allow for multiple IWADS to be loaded into the engine. IWADS serve as the base for an engine to run a game in it, and loading in a second or more will typically cause severe naming conflicts and unwanted behaviors. Special behaviors need to be built to handle these cases.
