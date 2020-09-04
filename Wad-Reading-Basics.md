@@ -60,11 +60,15 @@ Once this is retrieved, we can then point the info gathered towards ``hxdoom.cor
 ```haxe
 var patch = Reader.readPatch(data, directory.dataOffset); //hxdoom.lumps.graphic.Patch;
 ```
-Some aspects may need further solving in order to read correctly, as in the case for reading vertices for a map (From [hxdoom.core.LevelCore.hx](https://github.com/kevansevans/HxDoom/blob/f16735c07300b03c245fc1e1b57822c00f77a980/library/src/hxdoom/core/LevelCore.hx#L64)):
+Some aspects may need further solving in order to be read correctly, as in the case for reading vertices for a map (From [hxdoom.core.LevelCore.hx](https://github.com/kevansevans/HxDoom/blob/f16735c07300b03c245fc1e1b57822c00f77a980/library/src/hxdoom/core/LevelCore.hx#L64)):
 ```haxe
-numitems = Std.int(Engine.WADDATA.getWadSpecificDir(directory.wad, mapDir.index).size / Vertex.BYTE_SIZE);
+numitems = Std.int(mapDir.size / Vertex.BYTE_SIZE);
 for (a in 0...numitems) {
-   _map.vertexes[a] = Reader.readVertex(byteData, mapDir.dataOffset + a * Vertex.BYTE_SIZE);
+   _map.vertexes[a] = Reader.readVertex(byteData, mapDir.dataOffset + a * Vertex.BYTE_SIZE); //hxdoom.lumps.map.Vertex;
 }
 ```
 In this case, ``directory.size`` can be used to solve the number of items within the chunk of data.
+
+***
+**HxDoom tip!** All classes in the ``hxdoom.lumps`` package have a ``toString()`` function within them, this can be used to make sure assets are being read correctly in the program.
+***
