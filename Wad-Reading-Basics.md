@@ -41,7 +41,7 @@ For wads that contain several assets with overlapping names, accessing assets th
 
 # Manual asset retrieval
 
-In the events a user may need more direct control of loading specific assets, ``hxdoom.core.WadCore`` can be used. This can be more easily accessed through ``Engine.WADDATA``. Assets within a wad are preloaded through data wrappers referred to as Directories. They contain the name of the asset, their size in bytes, and the data offset the actual data is located. HxDoom organizes these through a ``Map<String, Array<Directory>>``.
+In the events a user may need more direct control of loading specific assets, ``hxdoom.core.WadCore`` can be used. This can be more easily accessed through ``Engine.WADDATA``. Assets within a wad are preloaded through data wrappers referred to as Directories. They contain the name of the asset, their size in bytes, and the data offset of where the actual data is located in it's corresponding wad. HxDoom organizes these through a ``Map<String, Array<Directory>>``.
 
 To load a specific directory:
 ```haxe
