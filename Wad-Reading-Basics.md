@@ -38,7 +38,7 @@ public function main() {
 }
 ```
 
-Once this has been called, the user can then access specific assets and functions going through the core handlers located in ``hxdoom.Engine.hx`` as static vars.
+Once this has been called, the user can then access specific assets and functions going through the core handlers located in ``hxdoom.Engine.hx`` as static vars. These core classes provide some minor abstractions to make specific asset grabbing much easier on the user.
 
 * ``Engine.TEXTURES`` for graphical assets.
 * ``Engine.LEVELS`` for map related assets and functions.
