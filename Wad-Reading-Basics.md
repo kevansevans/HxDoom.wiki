@@ -10,7 +10,7 @@ Wads are the external data format that id Tech 1 uses. Anything that isn't relat
 * [hxdoom.lumps.Directory.hx](https://github.com/kevansevans/HxDoom/blob/master/library/src/hxdoom/lumps/Directory.hx)
 
 
-# HxDoom implementation
+# Implementation
 
 HxDoom will automatically parse a provided wad when loaded. The user can then utilize the classes found in [hxdoom.core](https://github.com/kevansevans/HxDoom/tree/master/library/src/hxdoom/core) to access specific assets within the wad. HxDoom organizes loaded wad data by the name provided to them in the second argument for ``addWadBytes``/``addWadString``. It is heavily discouraged allowing wads of the same name to be loaded into the engine.
 
