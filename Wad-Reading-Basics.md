@@ -1,88 +1,70 @@
-Wads are the external data format that id Tech 1 uses. Anything that isn't related to how the engine functions is stored here, graphics, audio, and map data primarily. Modern wad formats can hold other assets inside of them, and are typically a .zip file.
+_Written for Alpha 0.0.6_
 
-Hexen, Quake, and modern Doom source ports (Like GZDoom) offload their scripting into their external wad files (.pak in Quake's case). The ability of this allows for the engine to have practically infinite extensibility which largely increases scope of what the engine can do for the creators. Vanilla engines do not typically support these external scripting formats and are currently not supported in HxDoom.
+Wads are the external data format that id Tech 1 uses. Anything that isn't related to how the engine functions is stored here, graphics, audio, and map data primarily. Modern wad formats can hold other assets inside of them, and are typically nothing more than a .zip file. Sometimes these wads can contain wads inside of them, though this practice is heavily discouraged.
 
-# Code Reference
+# HxDoom implementation
 
-* [hxdoom.core.WadCore.hx](https://github.com/kevansevans/HxDoom/blob/master/library/src/hxdoom/core/WadCore.hx)
-* [hxdoom.core.Reader.hx](https://github.com/kevansevans/HxDoom/blob/master/library/src/hxdoom/core/Reader.hx)
-* [hxdoom.lumps.Directory.hx](https://github.com/kevansevans/HxDoom/blob/master/library/src/hxdoom/lumps/Directory.hx)
+HxDoom will automatically parse a provided wad when loaded. The user can then utilize the classes found in [hxdoom.core](https://github.com/kevansevans/HxDoom/tree/master/library/src/hxdoom/core) to access specific assets within the wad. HxDoom organizes loaded wad data by the name provided to them in the second argument for ``addWadBytes``/``addWadString``. It is heavily discouraged allowing wads of the same name to be loaded into the engine.
 
-# Vanilla .WAD
+If your target/framework reads files as haxe.io.bytes:
+```haxe
+#import hxdoom.Engine;
 
-At the start of the file:
+var hxd:Engine;
 
-**0x00 - 0x03** -> 4 Bytes read as string, denoting if the wad is an "IWAD" or "PWAD".
-
-**0x04 - 0x07** -> 4 Bytes read as unsigned integer, denoting the number of lumps contained in the wad.
-
-**0x08 - 0x0B** -> 4 bytes read as unsigned integer, denoting offset of directory list.
-
-***
-
-Starting at **0x0C** and up to the address read at **0x08 - 0x0B** is the data used in the game. Map data, sprite data, music, sound effects, etcetera. It is common to assume that these lumps follow a logical order, however their sizes and order are unpredictable, it is not recommended looking for assets directly from this section.
- 
-***
-
-Starting at the address read at **0x08 - 0x0B** is the "Directory" listing for lump pointers. A directory is 16 bytes and contains the following:
-
-**0x00 - 0x03** -> Offset of lump data in question, unsigned integer
-
-**0x04 - 0x07** -> Size of lump in bytes as an unsigned integer
-
-**0x08 - 0x0F** -> Name of lump as string
-
-As an example, the directory for the shotgun pickup sprite in DOOM1.WAD will report the following:
-
-**Offset: 3140444**
-
-**Size: 904 Bytes**
-
-**Name: "SHOTA0"**
-
-![Viewed using a hex editor](https://i.imgur.com/j4OpTvt.png)
-
-***
-
-**HxDoom Tip!** All lump classes found in ``hxdoom.lumps`` have a toString() function. You can perform ``trace(lump);`` to double check you're reading the correct data!
-
-***
-
-
-# HxDoom Implementation
-
-Load in a wad and HxDoom will automatically parse the directory data:
-
-```
-var hxdoom = new Engine();
-hxdoom.addWadBytes(_wadbytes, "WadName.WAD");
+public function main() {
+   hxd = new Engine();
+   hxd.addWadBytes(haxe.io.bytes, "filename.wad");
+}
 ```
 
-Get a specific Lump directory:
+If your target/framework reads files as String:
+```haxe
+#import hxdoom.Engine;
 
-```
-//Returns a Directory.hx from a Map<String, Array<Directory>>
-var directory = Engine.WADDATA.getGeneralDir("LumpName", [optional Int] index);
-```
+var hxd:Engine;
 
-The optional integer is to be used when more than one wad is loaded and name spaces are occupied more than once. Doom indexes it's assets by their lump name, and the latest lump to be added to in memory is the one to be read. To mimic this behavior, HxDoom will index new lumps with overlapping namespaces at 0.
-
-Typically, source ports do not allow for multiple IWADS to be loaded into the engine. IWADS serve as the base for an engine to run a game in it, and loading in a second or more will typically cause severe naming conflicts and unwanted behaviors. Special behaviors need to be built to handle these cases.
-
-One you have your desired directory, the corresponding wad data then needs to be retrieved.
-
-```
-//returns an Array<Int> from Map<String, Array<Int>>
-var wad_data = Engine.WADDATA.getWadByteArray(directory.wad);
+public function main() {
+   hxd = new Engine();
+   hxd.addWadString(FileString, "filename.wad");
+}
 ```
 
-``Engine.WADDATA.getWadByteArray`` returns the respective integer array respective to the .wad the directory was contained in. The .wad property found in Directory.hx will be a string corresponding to which wad the data needs to be retrieved from.
+Once this has been called, the user can then access specific assets and functions going through the core handlers located in ``hxdoom.Engine.hx`` as static vars.
 
-Once the directory and corresponding data has been retrieved, Reader.hx can be used to retrieve the specified lump type. The reader functions are static inlines and are recommended not to be changed.
+* ``Engine.TEXTURES`` for graphical assets.
+* ``Engine.LEVELS`` for map related assets and functions.
 
+For game related behaviors, it is recommended that an IWAD is loaded first, followed by any PWADs desired. The default behavior in HxDoom is to disallow loading in multiple IWADS (To avoid critical name conflicts). Users can call ``CVarCore.setCVar("ALLOW_MULTIPLE_IWADS", true);`` before loading in an IWAD to disable this prevention.
+
+For wads that contain several assets with overlapping names, accessing assets through the core handlers will provide the latest loaded asset. This is to mimic vanilla and modern behavior of Doom engines.
+
+# Manual asset retrieval
+
+In the events a user may need more direct control of loading specific assets, ``hxdoom.core.WadCore`` can be used. This can be more easily accessed through ``Engine.WADDATA``. Assets within a wad are preloaded through data wrappers referred to as Directories. They contain the name of the asset, their size in bytes, and the data offset the actual data is located. HxDoom organizes these through a ``Map<String, Array<Directory>>``.
+
+To load a specific directory:
+```haxe
+var directory = Engine.WADDATA.getGeneralDir(String, Optional Integer);
 ```
-var lump = Reader.readPatch(wad_data, directory.dataOffset);
-var lump = Reader.readLinedef(wad_data, directory.dataOffset);
-var lump = Reader.readTextureInfo(wad_data, directory.dataOffset);
-//etc etc
+
+The first argument expects the asset name, while the second argument denotes the loaded order, the default value being 0. If the user is unsure if multiple assets have been loaded under the same given name, the length of the array can be checked with ``Engine.WADDATA.directory_name_map[Asset Name].length``. Assets are stored in reverse order that they were loaded in, latest loaded asset being at index 0. Once called, the function will return a ``hxdoom.lumps.Directory.hx`` and contain the needed properties
+
+Retrieving the corresponding wad data:
+```haxe
+var data = Engine.WADDATA.getWadByteArray(directory.wad);
 ```
+
+Once this is retrieved, we can then point the info gathered towards ``hxdoom.core.Reader.hx``. Reader handles the data parsing and interpreting. The engine is incapable of detecting an asset type automatically, so it is within the users best interest to either solve what type it is or know ahead of time what sort of asset it is.
+
+```haxe
+var patch = Reader.readPatch(data, directory.dataOffset); //hxdoom.lumps.graphic.Patch;
+```
+Some aspects may need further solving in order to read correctly, as in the case for reading vertices for a map (From [hxdoom.core.LevelCore.hx](https://github.com/kevansevans/HxDoom/blob/f16735c07300b03c245fc1e1b57822c00f77a980/library/src/hxdoom/core/LevelCore.hx#L64)):
+```haxe
+numitems = Std.int(Engine.WADDATA.getWadSpecificDir(directory.wad, mapDir.index).size / Vertex.BYTE_SIZE);
+for (a in 0...numitems) {
+   _map.vertexes[a] = Reader.readVertex(byteData, mapDir.dataOffset + a * Vertex.BYTE_SIZE);
+}
+```
+In this case, ``directory.size`` can be used to solve the number of items within the chunk of data.
