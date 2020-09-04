@@ -1,6 +1,14 @@
 _Written for Alpha 0.0.6_
 
-Wads are the external data format that id Tech 1 uses. Anything that isn't related to how the engine functions is stored here, graphics, audio, and map data primarily. Modern wad formats can hold other assets inside of them, and are typically nothing more than a .zip file. Sometimes these wads can contain wads inside of them, though this practice is heavily discouraged.
+Wads are the external data format that id Tech 1 uses. Anything that isn't related to how the engine functions is stored here, graphics, audio, and map data primarily. Modern wad formats can hold other assets inside of them, and are typically nothing more than a .zip file. Sometimes these wads can contain wads inside of them, though this practice is heavily discouraged. This wiki page should help explain how to load a wad and read it's contents.
+
+# Code reference
+
+* [hxdoom.Engine.hx](https://github.com/kevansevans/HxDoom/blob/master/library/src/hxdoom/Engine.hx)
+* [hxdoom.core.WadCore.hx](https://github.com/kevansevans/HxDoom/blob/master/library/src/hxdoom/core/WadCore.hx)
+* [hxdoom.core.Reader.hx](https://github.com/kevansevans/HxDoom/blob/master/library/src/hxdoom/core/Reader.hx)
+* [hxdoom.lumps.Directory.hx](https://github.com/kevansevans/HxDoom/blob/master/library/src/hxdoom/lumps/Directory.hx)
+
 
 # HxDoom implementation
 
